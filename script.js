@@ -79,71 +79,8 @@ hero.addEventListener('pointermove', lightPortrait);
 hero.addEventListener('pointerleave', dimPortrait);
 hero.addEventListener('pointercancel', dimPortrait);
 window.addEventListener('blur', dimPortrait);
+window.addEventListener('scroll', dimPortrait, { passive: true });
 motion.addEventListener('change', dimPortrait);
-
-// Let the browser handle the gesture and inertia. Only finish a nearly complete
-// approach to a section, never pull a small scroll back to its starting point.
-const sections = document.querySelectorAll('main > section, footer');
-let lastScrollY = window.scrollY;
-let gestureStart = null;
-let settleTimer;
-let touching = false;
-
-function cancelAlignment() {
-  clearTimeout(settleTimer);
-  gestureStart = null;
-  touching = false;
-}
-
-function alignNearbySection() {
-  const from = gestureStart;
-  cancelAlignment();
-  if (from === null || motion.matches || document.querySelector('dialog[open]')) return;
-  const y = window.scrollY;
-  const maxY = document.documentElement.scrollHeight - window.innerHeight;
-  if (y <= 0 || y >= maxY) return;
-  const radius = Math.min(96, window.innerHeight * .1);
-  for (const section of sections) {
-    const target = Math.min(section.offsetTop, maxY);
-    const distance = Math.abs(target - y);
-    if (distance > radius || Math.abs(target - from) <= radius) continue;
-    if (distance > 1 && distance <= Math.abs(y - from)) {
-      window.scrollTo({ top: target, behavior: 'smooth' });
-    }
-    break;
-  }
-}
-
-function scheduleAlignment() {
-  if (gestureStart === null || touching) return;
-  clearTimeout(settleTimer);
-  settleTimer = setTimeout(alignNearbySection, 150);
-}
-
-window.addEventListener('wheel', event => {
-  if (event.ctrlKey || !event.deltaY || motion.matches) return;
-  // A passive wheel callback may already see the first frame's new position.
-  gestureStart ??= lastScrollY;
-  scheduleAlignment();
-}, { passive: true });
-window.addEventListener('touchstart', event => {
-  cancelAlignment();
-  touching = true;
-  if (!motion.matches && event.touches.length === 1) gestureStart = window.scrollY;
-}, { passive: true });
-window.addEventListener('touchend', () => {
-  touching = false;
-  scheduleAlignment();
-}, { passive: true });
-window.addEventListener('scroll', () => {
-  lastScrollY = window.scrollY;
-  dimPortrait();
-  scheduleAlignment();
-}, { passive: true });
-for (const event of ['pointerdown', 'keydown', 'click', 'hashchange', 'touchcancel']) {
-  window.addEventListener(event, cancelAlignment, { passive: true });
-}
-motion.addEventListener('change', cancelAlignment);
 
 function showFeature(index) {
   selected = (index + features.length) % features.length;
