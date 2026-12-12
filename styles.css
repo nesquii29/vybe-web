@@ -70,8 +70,12 @@ img:not([hidden]) { display: block; width: 100%; height: auto }
 .backdrop {
   position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none;
   background: var(--black);
+  animation: rise 1200ms var(--ease) 300ms backwards;
   mask-image: linear-gradient(to bottom, black 64%, rgb(0 0 0 / .94) 72%,
     rgb(0 0 0 / .68) 81%, rgb(0 0 0 / .26) 90%, rgb(0 0 0 / .05) 97%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop.waiting { opacity: 0; animation: none }
 }
 .hero::after {
   content: ""; position: absolute; pointer-events: none; z-index: -1;

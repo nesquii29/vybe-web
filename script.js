@@ -47,6 +47,15 @@ let selected = 0;
 
 const hero = document.querySelector('.hero');
 const backdrop = hero.querySelector('.backdrop');
+const portrait = backdrop.querySelector('img');
+
+// Keep the entrance from finishing before a slow image is ready to paint.
+if (!portrait.complete) {
+  backdrop.classList.add('waiting');
+  const revealPortrait = () => backdrop.classList.remove('waiting');
+  portrait.decode().then(revealPortrait, revealPortrait);
+}
+
 const hover = matchMedia('(any-hover: hover) and (any-pointer: fine)');
 let lastPointer;
 
