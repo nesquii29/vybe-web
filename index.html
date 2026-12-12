@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="VYBE — музыкальные комнаты для друзей. Слушайте музыку синхронно, собирайте общую очередь из MP3 и треков SoundCloud и общайтесь в чате.">
+  <title>VYBE — музыкальные комнаты для друзей</title>
+  <link rel="icon" href="assets/vybe-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/vybe-hero.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+</head>
+<body id="top">
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="wave" viewBox="0 0 90 40"><path stroke-width="3.5" d="M3 18v4m7-9v14m7-20v26m7-22v18m7-14v10m7-16v22m7-29v36m7-31v26m7-20v14m7-11v8m7-14v20m7-16v12m7-8v4"/></symbol>
+  </svg>
+
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <div class="backdrop">
+        <img src="assets/vybe-hero.webp" alt="" width="1672" height="941" fetchpriority="high">
+      </div>
+      <div class="scene">
+        <header class="masthead">
+          <a class="brand rise" href="#top" aria-label="VYBE, в начало"><img src="assets/vybe-logo.svg" alt="VYBE" width="1598" height="402"></a>
+          <nav class="navigation rise" id="navigation" aria-label="Главное меню">
+            <a href="#about">О&nbsp;сервисе</a>
+            <a href="#start">Как начать</a>
+            <a href="#faq">Вопросы</a>
+          </nav>
+          <a class="pill links-pill rise" href="#links">
+            <span>Все ссылки</span>
+            <span class="disc"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <button class="menu-toggle outline" type="button" aria-expanded="false" aria-label="Открыть меню" aria-controls="navigation"><span></span><span></span></button>
+        </header>
+
+        <div class="identity">
+          <h1 class="rise" id="name"><img src="assets/wordmark.svg" alt="VYBE" width="999" height="225"></h1>
+          <div class="action rise">
+            <button type="button" class="pill launch-button" data-launch aria-haspopup="dialog">
+              <span>Открыть сервис</span>
+              <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+            <span class="note">Готовим VYBE к&nbsp;открытию</span>
+          </div>
+        </div>
+
+        <div class="intro rise">
+          <svg class="icon wave" aria-hidden="true"><use href="#wave"/></svg>
+          <p class="slogan">Музыка звучит <br>лучше вместе<span>.</span></p>
+          <p class="lead">Слушайте треки синхронно <br>и&nbsp;общайтесь в&nbsp;чате комнаты.</p>
+        </div>
+
+        <nav class="shortcuts" aria-label="Возможности VYBE">
+          <a href="#rooms" class="rise"><span><b>#</b>01</span>Комнаты для&nbsp;друзей<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#sync" class="rise"><span><b>#</b>02</span>Синхронный звук<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#queue" class="rise"><span><b>#</b>03</span>Общая очередь<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#chat" class="rise"><span><b>#</b>04</span>Чат комнаты<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="gallery-head" data-reveal>
+        <h2 id="about-title">Внутри VYBE</h2>
+        <div class="features" role="group" aria-label="Выберите возможность VYBE">
+          <button type="button" id="rooms" aria-pressed="true" aria-controls="showcase">Комнаты</button>
+          <button type="button" id="sync" aria-pressed="false" aria-controls="showcase">Синхронизация</button>
+          <button type="button" id="queue" aria-pressed="false" aria-controls="showcase">Очередь</button>
+          <button type="button" id="chat" aria-pressed="false" aria-controls="showcase">Чат</button>
+        </div>
+      </div>
+      <div id="showcase" data-view="rooms">
+        <div class="stage" data-reveal>
+          <button class="preview" type="button" aria-label="Увеличить снимок экрана VYBE" aria-haspopup="dialog">
+            <img class="screen" src="assets/vybe-room.webp" alt="Комната «Вечерний микс» в VYBE" width="900" height="820" loading="lazy">
+            <span class="detail" aria-hidden="true"><img src="assets/vybe-room.webp" width="900" height="820" alt="" loading="lazy"></span>
+            <span class="expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
+        </div>
+        <div class="feature-copy" data-reveal>
+          <div class="captions" aria-live="polite" aria-atomic="true">
+            <article>
+              <h3>Комнаты для&nbsp;друзей</h3>
+              <p>Создайте комнату в&nbsp;браузере и&nbsp;отправьте друзьям ссылку. По&nbsp;ней они попадут прямо к&nbsp;вам.</p>
+            </article>
+            <article hidden>
+              <h3>Синхронный звук</h3>
+              <p>Когда ведущий перематывает трек или ставит его на&nbsp;паузу, это происходит у&nbsp;всех одновременно.</p>
+            </article>
+            <article hidden>
+              <h3>Общая очередь</h3>
+              <p>Каждый может добавить в&nbsp;очередь свой MP3 или ссылку на&nbsp;трек из&nbsp;SoundCloud. Ведущий может менять порядок треков.</p>
+            </article>
+            <article hidden>
+              <h3>Чат комнаты</h3>
+              <p>Обсуждайте треки и&nbsp;решайте, что включить дальше. Чат открывается рядом с&nbsp;плеером.</p>
+            </article>
+          </div>
+          <div class="gallery-controls">
+            <button type="button" class="outline previous" aria-label="Предыдущий экран"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span class="counter"><span>01</span> / 04</span>
+            <button type="button" class="outline next" aria-label="Следующий экран"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section start" id="start" aria-labelledby="start-title">
+      <div class="guide">
+        <h2 id="start-title" data-reveal>Как слушать<br>с&nbsp;друзьями</h2>
+        <ol class="steps">
+          <li data-reveal><h3>Соберите друзей</h3><p>Дайте комнате название и&nbsp;пригласите друзей по&nbsp;ссылке.</p></li>
+          <li data-reveal><h3>Выберите музыку</h3><p>Загрузите файл MP3 или вставьте ссылку на&nbsp;трек из&nbsp;SoundCloud.</p></li>
+          <li data-reveal><h3>Включите первый трек</h3><p>Запустите плеер, и&nbsp;вся комната услышит трек одновременно.</p></li>
+        </ol>
+        <button type="button" class="pill launch-button" data-reveal data-launch aria-haspopup="dialog">
+          <span>Открыть сервис</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+      </div>
+      <div class="logo-stage" data-reveal aria-hidden="true">
+        <div class="orbit"></div>
+        <div class="logo-space">
+          <div class="sculpture">
+            <svg class="logo-face" viewBox="0 0 485 402" overflow="visible">
+              <defs>
+                <path id="silhouette" d="M12 124C-11 85 0 47 28 21C60-9 108-6 138 28C145 36 150 43 156 53L244 199L332 52C352 18 376 0 407 0C451 0 485 35 485 78C485 95 480 111 470 127L334 351C314 384 282 402 243 402C204 402 174 385 153 351Z"/>
+                <clipPath id="cut"><use href="#silhouette"/></clipPath>
+                <linearGradient id="glass" x1=".85" y1="0" x2=".28" y2="1">
+                  <stop stop-color="#fff9fc"/>
+                  <stop offset=".13" stop-color="#ff75b5"/>
+                  <stop offset=".47" stop-color="#ff75b5" stop-opacity=".85"/>
+                  <stop offset=".78" stop-color="#ff75b5"/>
+                  <stop offset="1" stop-color="#fff9fc"/>
+                </linearGradient>
+                <linearGradient id="fold" x1=".15" y1="0" x2=".8" y2=".88">
+                  <stop stop-color="#fff9fc"/>
+                  <stop offset=".23" stop-color="#ff75b5"/>
+                  <stop offset="1" stop-color="#000" stop-opacity=".7"/>
+                </linearGradient>
+                <linearGradient id="gleam">
+                  <stop stop-color="#fff9fc" stop-opacity="0"/>
+                  <stop offset=".5" stop-color="#fff9fc" stop-opacity=".78"/>
+                  <stop offset="1" stop-color="#fff9fc" stop-opacity="0"/>
+                </linearGradient>
+                <radialGradient id="light">
+                  <stop stop-color="#fff9fc" stop-opacity=".85"/>
+                  <stop offset="1" stop-color="#fff9fc" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <use href="#silhouette" fill="#000"/>
+              <use href="#silhouette" fill="url(#glass)"/>
+              <path d="M12 124C-11 85 0 47 28 21C60-9 108-6 138 28C145 36 150 43 156 53L244 199C229 225 217 240 191 241C139 245 75 211 42 173Z" fill="url(#fold)"/>
+              <g clip-path="url(#cut)">
+                <ellipse class="glint" cx="0" cy="0" rx="190" ry="180" fill="url(#light)"/>
+                <g transform="skewX(-19)"><rect class="sheen" x="-185" y="0" width="175" height="402" fill="url(#gleam)"/></g>
+                <use href="#silhouette" fill="none" stroke="#fff9fc" stroke-opacity=".6" stroke-width="5"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-reveal>Вопросы и&nbsp;ответы</h2>
+      <div class="answers">
+        <details data-reveal>
+          <summary>Нужно ли приложение?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <p>VYBE работает в&nbsp;браузере. Для входа в&nbsp;комнату достаточно открыть приглашение от&nbsp;друга.</p>
+        </details>
+        <details data-reveal>
+          <summary>Кто управляет музыкой?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <p>Воспроизведением управляет ведущий комнаты. Остальные предлагают музыку через общую очередь.</p>
+        </details>
+        <details data-reveal>
+          <summary>Как добавить свою музыку?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <p>Откройте очередь в&nbsp;комнате. Добавьте файл MP3 с&nbsp;устройства или вставьте ссылку из&nbsp;SoundCloud.</p>
+        </details>
+        <details data-reveal>
+          <summary>Когда откроется VYBE?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <p>Мы готовим сервис к&nbsp;запуску. Даты открытия пока нет.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer id="links">
+    <div class="footer-content" data-reveal>
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="VYBE, в начало"><img src="assets/vybe-logo.svg" alt="VYBE" width="1598" height="402"></a>
+        <button type="button" class="pill outline" data-launch aria-haspopup="dialog"><span>Открыть сервис</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <nav aria-label="Информация">
+        <h3>О&nbsp;сервисе</h3>
+        <a href="#about">Что такое VYBE</a>
+        <a href="#start">Как начать</a>
+        <a href="#faq">Вопросы и&nbsp;ответы</a>
+      </nav>
+      <nav aria-label="Функции">
+        <h3>Возможности</h3>
+        <a href="#rooms">Комнаты</a>
+        <a href="#sync">Синхронный звук</a>
+        <a href="#queue">Общая очередь</a>
+        <a href="#chat">Чат комнаты</a>
+      </nav>
+      <a class="outline to-top" href="#top" aria-label="Вернуться в начало"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="footer-mark" data-reveal aria-hidden="true"><img src="assets/wordmark.svg" alt="" width="999" height="225"></div>
+  </footer>
+
+  <dialog id="unavailable" aria-labelledby="notice-title" aria-describedby="notice-body">
+    <img class="notice-logo" src="assets/vybe-mark.svg" width="485" height="402" alt="">
+    <h2 id="notice-title">Сервис пока<br>не&nbsp;работает</h2>
+    <p id="notice-body">Мы готовим VYBE к&nbsp;запуску. Создать комнату или войти по&nbsp;ссылке пока нельзя.</p>
+    <form method="dialog"><button class="pill" autofocus>Закрыть окно</button></form>
+  </dialog>
+  <dialog id="zoom" aria-label="Снимок экрана VYBE">
+    <form method="dialog"><button class="pill dismiss" aria-label="Закрыть снимок" autofocus><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></form>
+    <img src="assets/vybe-room.webp" width="900" height="820" loading="lazy" alt="">
+  </dialog>
+</body>
+</html>
